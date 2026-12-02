@@ -717,6 +717,8 @@ body.lock{overflow:hidden}
 /* official studio photos have a plain white background: blend it into the light-grey image area (photo pixels unchanged) */
 .pcard .img,.pd-media{isolation:isolate}
 .pcard .img img,.pd-media img{mix-blend-mode:multiply}
+.pcard .img.is-photo img,.pd-media.is-photo img{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.pcard .img.is-photo::after,.pd-media.is-photo::after{display:none}
 
 /* product page: product image panel */
 .pd-media{position:relative;aspect-ratio:16/11;background:linear-gradient(180deg,#F3F5F9 0%,#E4E9F1 100%);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
@@ -950,7 +952,7 @@ function productImgFallback(img,slug){img.onerror=null;if(window.HORUS_PRODUCT_I
           <button class="nav-a" type="button" aria-expanded="false" aria-controls="drop-plat" data-sec="platforms">Platforms <svg class="chev"><use href="#i-chev"/></svg></button>
           <div class="drop mega" id="drop-plat">
             <div class="mega-cols" id="mega-cols"></div>
-            <div class="mega-foot"><a class="txt-link" href="#/platforms">View all 7 platforms <svg><use href="#i-arrow"/></svg></a><span class="small muted">Product range</span></div>
+            <div class="mega-foot"><a class="txt-link" href="#/platforms">View all 8 platforms <svg><use href="#i-arrow"/></svg></a><span class="small muted">Product range</span></div>
           </div>
         </li>
         <li><a class="nav-a" href="#capabilities" data-sec="capabilities">Capabilities</a></li>
@@ -1086,7 +1088,7 @@ function productImgFallback(img,slug){img.onerror=null;if(window.HORUS_PRODUCT_I
     <div class="sec-head">
       <div class="rv">
         <p class="eyebrow">Platforms</p>
-        <h2 class="h2" id="plat-h">Seven platforms, four mission roles</h2>
+        <h2 class="h2" id="plat-h">Eight platforms, four mission roles</h2>
       </div>
       <div class="rv">
         <p class="lead muted">Fixed-wing and multirotor systems for precision strike, counter-UAS, ISR and relay, and aerial target training.</p>
@@ -1330,7 +1332,7 @@ function productImgFallback(img,slug){img.onerror=null;if(window.HORUS_PRODUCT_I
     <img class="page-hd-bg" src="assets/platforms/rd-background.jpg" width="1600" height="900" alt="" aria-hidden="true" decoding="async">
     <div class="wrap" style="position:relative">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li><span aria-current="page">Platforms</span></li></ol></nav>
-      <p class="eyebrow">Platforms · 7 systems</p>
+      <p class="eyebrow">Platforms · 8 systems</p>
       <h1 class="h1" id="cat-h">Next-generation tactical UAS for modern battlefields</h1>
       <p class="lead measure">Fixed-wing and multirotor platforms for precision strike, counter-UAS, ISR and relay, and aerial target training, designed and manufactured by Horus Innovations in India.</p>
     </div>
@@ -1509,7 +1511,27 @@ var P = [
     navigation:'GNSS-assisted with onboard INS', propulsion:'Petrol internal combustion engine', sensors:null, freq:null, daynight:'Supported', temp:null},
   apps:['strike'], notes:[]},
 
- {slug:'pratighata-1', name:'Pratighata-1', type:'multirotor', sub:null, mission:'cuas', no:3,
+ /* Vinashaka-07: added 2 Dec 2026 at the client's request; text and specifications from the Horus brochure.
+    Photo: cut out from the brochure image onto a white background, upscaled and sharpened. */
+ {slug:'vinashaka-07', name:'Vinashaka-07', type:'fixed-wing', sub:null, mission:'strike', no:3,
+  descriptor:'Precision Loitering Munition',
+  img:'assets/products/vinashaka-07.webp', imgW:929, imgH:521,
+  alt:'Vinashaka-07 fixed-wing kamikaze UAV with straight wings, black wingtips and nose camera',
+  summary:'Compact, rapidly deployable fixed-wing kamikaze UAV for precision-strike missions.',
+  desc:['Vinashaka-07 is a fixed-wing kamikaze UAV developed by Horus Innovations Pvt. Ltd. for precision-strike missions.',
+        'Compact and rapidly deployable, it carries a 7 kg payload over a 30 km operational range with 30 minutes of flight endurance.',
+        'It achieves 5 m CEP for accurate terminal engagement and supports catapult or pneumatic launch for flexible field deployment, day or night.',
+        'Optional EW-hardened navigation and communication solutions, including INS, visual-inertial odometry and CRPA antennas, can be configured to suit specific mission needs.'],
+  figs:[['30','km','Target range'],['7','kg','Payload'],['30','min','Flight endurance']],
+  card:[['i-range','30 km','Target range'],['i-clock','30 min','Flight endurance'],['i-payload','7 kg','Payload capacity'],['i-speed','145 km/h','Maximum speed']],
+  features:[['i-target','5 m CEP for accurate terminal engagement'],['i-launch','Catapult or pneumatic launch for flexible field deployment'],['i-moon','Day or night operation'],['i-nav','Optional EW-hardened navigation and communication: INS, visual-inertial odometry and CRPA antennas']],
+  spec:{ptype:'Kamikaze', mrole:'Precision strike', mode:null,
+    wingspan:'1.6 m', material:null, auw:null, launch:'Catapult or pneumatic',
+    payload:'7 kg', range:'30 km (target)', comm:null, endurance:'30 min', cruise:null, vmax:'145 km/h',
+    agl:'1,000 m', asl:'4,000 m', wind:null, accuracy:'5 m CEP',
+    navigation:'Optional EW-hardened INS, visual-inertial odometry and CRPA antennas', propulsion:null, sensors:null, freq:null, daynight:'Supported', temp:null},
+  apps:['strike'], notes:[]},
+ {slug:'pratighata-1', name:'Pratighata-1', type:'multirotor', sub:null, mission:'cuas', no:4,
   descriptor:'Interceptor UAV',
   img:'assets/products/pratighata-1-official.webp', imgW:732, imgH:666,
   alt:'Pratighata-1 interceptor UAV with streamlined fuselage, nose sensor and four rotors',
@@ -1528,7 +1550,7 @@ var P = [
     navigation:'Edge-AI vision-based tracking; GNSS-denied capable', propulsion:'Electric', sensors:'EO/IR', freq:null, daynight:null, temp:null},
   apps:['cuas'], notes:[]},
 
- {slug:'sarvsetu', name:'Sarvsetu', type:'fixed-wing', sub:null, mission:'isr', no:4,
+ {slug:'sarvsetu', name:'Sarvsetu', type:'fixed-wing', sub:null, mission:'isr', no:5,
   descriptor:'Advanced ISR & Airborne Communication Relay UAV',
   img:'assets/products/sarvsetu-official-v3.jpg', imgW:1600, imgH:800,
   alt:'Sarvsetu UAV with straight wings, black wingtips, tricycle landing gear, nose camera and propeller',
@@ -1549,7 +1571,7 @@ var P = [
 
 /* Sarvsetu VTOL: added 13 Nov 2026 at the client's request; client-supplied photo.
     Same content and specifications as Sarvsetu (client instruction), except flight endurance: up to 4 hours. */
- {slug:'sarvsetu-vtol', name:'Sarvsetu VTOL', type:'fixed-wing', sub:'VTOL', mission:'isr', no:5,
+ {slug:'sarvsetu-vtol', name:'Sarvsetu VTOL', type:'fixed-wing', sub:'VTOL', mission:'isr', no:6,
   descriptor:'Advanced ISR & Airborne Communication Relay UAV',
   img:'assets/products/sarvsetu-official-v2.webp', imgW:1463, imgH:615,
   video:{src:'assets/products/videos/sarvsetu-vtol.mp4', w:848, h:474},
@@ -1569,7 +1591,7 @@ var P = [
     navigation:null, propulsion:null, sensors:null, freq:null, daynight:null, temp:null},
   apps:['isr'], notes:[]},
 
- {slug:'ateev', name:'Ateev', type:'fixed-wing', sub:null, mission:'training', no:6,
+ {slug:'ateev', name:'Ateev', type:'fixed-wing', sub:null, mission:'training', no:7,
   descriptor:'Aerial Target System',
   img:'assets/products/ateev.webp', imgW:1136, imgH:454,
   video:{src:'assets/products/videos/ateev.mp4', w:848, h:482},
@@ -1589,7 +1611,7 @@ var P = [
     navigation:null, propulsion:null, sensors:null, freq:null, daynight:null, temp:null},
   apps:['training'], notes:[]},
 
- {slug:'vyomlakshya-1', name:'Vyomlakshya-1', type:'fixed-wing', sub:null, mission:'training', no:7,
+ {slug:'vyomlakshya-1', name:'Vyomlakshya-1', type:'fixed-wing', sub:null, mission:'training', no:8,
   descriptor:'Aerial Target System',
   img:'assets/products/vyomlakshya-1-official.webp', imgW:915, imgH:554,
   video:{src:'assets/products/videos/vyomlakshya-1.mp4', w:852, h:480},
@@ -1623,7 +1645,7 @@ var SPEC_GROUPS = [
 ];
 
 var APPS = [
-  {key:'strike', title:'Precision strike', big:true, motif:'dw-fixed', links:['vinashaka-60','vinashaka-10'],
+  {key:'strike', title:'Precision strike', big:true, motif:'dw-fixed', links:['vinashaka-60','vinashaka-10','vinashaka-07'],
    catalog:{src:'assets/products/vinashaka-10-official.webp', w:794, h:463, alt:'Vinashaka-10 precision strike UAV'}},
   {key:'cuas', title:'Counter-UAS', motif:'dw-quad', links:['pratighata-1'],
    product:{src:'assets/products/pratighata-1-application.webp', w:731, h:666, alt:'Pratighata-1 counter-UAS interceptor', sky:'55% 40%'}},
@@ -1671,7 +1693,7 @@ var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    short description, four key specs in two columns, Know More + Enquire Now. */
 function renderCard(p){
   return '<article class="pcard" data-mission="'+p.mission+'">'+
-    '<div class="img">'+
+    '<div class="img'+(p.imgFull?' is-photo':'')+'">'+
       '<span class="cat">'+esc(MISSIONS[p.mission].label)+'</span>'+
       '<span class="lbl">'+esc(TYPES[p.type])+' · '+pad(p.no)+'</span>'+
       '<img src="'+p.img+'" onerror="productImgFallback(this,\''+p.slug+'\')" width="'+p.imgW+'" height="'+p.imgH+'" alt="'+esc(p.alt)+'" loading="lazy" decoding="async">'+
@@ -1796,7 +1818,7 @@ function renderProduct(slug){
    '<div class="crumb-bar"><a class="back" href="#/platforms">'+ico('i-back')+'All platforms</a>'+
    '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#/">Home</a></li><li><a href="#/platforms">Platforms</a></li><li><a href="#/platforms?mission='+p.mission+'">'+esc(MISSIONS[p.mission].label)+'</a></li><li><span aria-current="page">'+esc(p.name)+'</span></li></ol></nav></div>'+
    '<div class="prod-grid">'+
-    '<div class="pd-left"><div class="pd-media"><span class="cat">'+esc(MISSIONS[p.mission].label)+'</span><span class="lbl">'+esc(TYPES[p.type])+' · '+pad(p.no)+'</span>'+
+    '<div class="pd-left"><div class="pd-media'+(p.imgFull?' is-photo':'')+'"><span class="cat">'+esc(MISSIONS[p.mission].label)+'</span><span class="lbl">'+esc(TYPES[p.type])+' · '+pad(p.no)+'</span>'+
      '<img src="'+p.img+'" onerror="productImgFallback(this,\''+p.slug+'\')" width="'+p.imgW+'" height="'+p.imgH+'" alt="'+esc(p.alt)+'" fetchpriority="high"></div>'+
      (p.video&&p.video.list?'<div class="pd-video pd-seq">'+p.video.list.map(function(it,i){return '<video src="'+it.src+'"'+(it.start!=null?' data-start="'+it.start+'"':'')+(it.end!=null?' data-end="'+it.end+'"':'')+(it.zoom?' style="transform:scale('+it.zoom+')"':'')+' muted playsinline disablepictureinpicture preload="auto" onvolumechange="this.muted=true"'+(i?'':' class="on"')+' aria-label="'+esc(p.name)+' flight video"></video>';}).join('')+'</div>':'')+
      (p.video&&!p.video.list?'<div class="pd-video"><video src="'+p.video.src+'" width="'+p.video.w+'" height="'+p.video.h+'" autoplay muted loop playsinline disablepictureinpicture preload="metadata" onvolumechange="this.muted=true" aria-label="'+esc(p.name)+' flight video"></video></div>':'')+'</div>'+
