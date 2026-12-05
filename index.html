@@ -1512,22 +1512,23 @@ var P = [
   apps:['strike'], notes:[]},
 
  /* Vinashaka-07: added 2 Dec 2026 at the client's request; text and specifications from the Horus brochure.
-    Photo: cut out from the brochure image onto a white background, upscaled and sharpened. */
+    Photo: cut out from the brochure image onto a white background, denoised, upscaled and sharpened.
+    Flight endurance changed to 50 min at the client's request (5 Dec 2026). */
  {slug:'vinashaka-07', name:'Vinashaka-07', type:'fixed-wing', sub:null, mission:'strike', no:3,
   descriptor:'Precision Loitering Munition',
-  img:'assets/products/vinashaka-07.webp', imgW:929, imgH:521,
+  img:'assets/products/vinashaka-07-v2.webp', imgW:1050, imgH:584,
   alt:'Vinashaka-07 fixed-wing kamikaze UAV with straight wings, black wingtips and nose camera',
   summary:'Compact, rapidly deployable fixed-wing kamikaze UAV for precision-strike missions.',
   desc:['Vinashaka-07 is a fixed-wing kamikaze UAV developed by Horus Innovations Pvt. Ltd. for precision-strike missions.',
-        'Compact and rapidly deployable, it carries a 7 kg payload over a 30 km operational range with 30 minutes of flight endurance.',
+        'Compact and rapidly deployable, it carries a 7 kg payload over a 30 km operational range with 50 minutes of flight endurance.',
         'It achieves 5 m CEP for accurate terminal engagement and supports catapult or pneumatic launch for flexible field deployment, day or night.',
         'Optional EW-hardened navigation and communication solutions, including INS, visual-inertial odometry and CRPA antennas, can be configured to suit specific mission needs.'],
-  figs:[['30','km','Target range'],['7','kg','Payload'],['30','min','Flight endurance']],
-  card:[['i-range','30 km','Target range'],['i-clock','30 min','Flight endurance'],['i-payload','7 kg','Payload capacity'],['i-speed','145 km/h','Maximum speed']],
+  figs:[['30','km','Target range'],['7','kg','Payload'],['50','min','Flight endurance']],
+  card:[['i-range','30 km','Target range'],['i-clock','50 min','Flight endurance'],['i-payload','7 kg','Payload capacity'],['i-speed','145 km/h','Maximum speed']],
   features:[['i-target','5 m CEP for accurate terminal engagement'],['i-launch','Catapult or pneumatic launch for flexible field deployment'],['i-moon','Day or night operation'],['i-nav','Optional EW-hardened navigation and communication: INS, visual-inertial odometry and CRPA antennas']],
   spec:{ptype:'Kamikaze', mrole:'Precision strike', mode:null,
     wingspan:'1.6 m', material:null, auw:null, launch:'Catapult or pneumatic',
-    payload:'7 kg', range:'30 km (target)', comm:null, endurance:'30 min', cruise:null, vmax:'145 km/h',
+    payload:'7 kg', range:'30 km (target)', comm:null, endurance:'50 min', cruise:null, vmax:'145 km/h',
     agl:'1,000 m', asl:'4,000 m', wind:null, accuracy:'5 m CEP',
     navigation:'Optional EW-hardened INS, visual-inertial odometry and CRPA antennas', propulsion:null, sensors:null, freq:null, daynight:'Supported', temp:null},
   apps:['strike'], notes:[]},
